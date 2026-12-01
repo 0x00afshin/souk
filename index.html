@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souk & Spice – Med Street Food</title>
+<meta name="description" content="Souk & Spice: vegetarisch mediterraan streetfood. Hummus, falafel, sabich en mezze met huisgebakken pita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#D6BB98;
+  --kraft-light:#E9D8BC;
+  --paper:#F3E7D2;
+  --green:#1F3B2B;
+  --green-deep:#172D21;
+  --turmeric:#E9B44C;
+  --sumac:#A8383B;
+  --falafel:#B5722E;
+  --leaf:#6F9150;
+  --display:"Tenor Sans","Gill Sans","Trebuchet MS",sans-serif;
+  --body:"Montserrat","Avenir Next","Segoe UI",sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 .28 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font-family:var(--body);font-size:1rem;line-height:1.6;color:var(--green);background:var(--kraft) var(--grain)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+
+/* Navigatie */
+.nav{position:sticky;top:0;z-index:10;background:var(--kraft) var(--grain);border-bottom:2px solid var(--green)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.75rem}
+.brand{font-family:var(--display);font-size:1.25rem;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(.75rem,3vw,2rem);font-weight:600;font-size:.95rem}
+.nav-links a{white-space:nowrap;text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+.nav-links a:hover{border-bottom-color:var(--green)}
+.lang{font:inherit;font-weight:700;font-size:.85rem;color:var(--kraft-light);background:var(--green);border:0;border-radius:999px;padding:.4rem .85rem;cursor:pointer}
+.lang:hover{background:var(--green-deep)}
+
+/* Hero */
+.hero{position:relative;text-align:center;padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem);overflow:hidden}
+.mascot{width:clamp(9.5rem,24vw,15rem);height:auto;display:block;margin:0 auto -.5rem}
+.wordmark{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,11.5vw,9.5rem);line-height:1;letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.18)}
+.tagline{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(.8rem,2.2vw,1.35rem);margin-top:clamp(.75rem,2vw,1.5rem);padding-left:.3em}
+.hero-lead{max-width:34rem;margin:1.5rem auto 0;font-size:1.1rem;font-weight:500}
+.btn{display:inline-block;margin-top:2rem;padding:.95rem 2rem;border-radius:999px;background:var(--green);color:var(--kraft-light);font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--green-deep);transform:translateY(-2px)}
+.spice{position:absolute;border-radius:50%;pointer-events:none}
+
+/* Mascotte-animatie */
+.m-body{animation:bob 2.6s ease-in-out infinite;transform-origin:120px 240px}
+.m-wave{animation:wave 2.6s ease-in-out infinite;transform-origin:196px 140px}
+.m-eyes{animation:blink 5s infinite;transform-origin:120px 150px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-12deg)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+
+/* Menu */
+.menu{background:var(--green);color:var(--kraft-light);padding:clamp(3rem,8vw,6rem) 0}
+.menu h2,.about h2,.visit h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:.02em}
+.menu-intro{max-width:36rem;margin-top:.75rem;opacity:.85}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);margin-top:clamp(2rem,5vw,3.5rem);align-items:start}
+.cat h3{font-family:var(--display);font-weight:400;font-size:1.9rem;letter-spacing:.03em;color:var(--turmeric)}
+.cat-note{font-size:.92rem;opacity:.85;margin-top:.25rem;max-width:30rem}
+.cat + .cat{margin-top:3rem}
+.rows{list-style:none;margin:1.25rem 0 0;padding:0}
+.row{display:grid;grid-template-columns:1fr 3.9rem 3.9rem;column-gap:.5rem;align-items:baseline;padding:.8rem 0;border-bottom:1px dashed rgba(233,216,188,.3)}
+.row.head{padding:.2rem 0 .5rem;border-bottom:2px solid var(--kraft-light);font-size:.8rem;font-weight:700}
+.row.head span{text-align:right}
+.name{font-weight:600;font-size:1.05rem}
+.desc{display:block;font-weight:400;font-size:.9rem;line-height:1.45;opacity:.8;margin-top:.15rem;max-width:26rem}
+.price{text-align:right;font-weight:700;color:var(--turmeric);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price.single{grid-column:2 / 4}
+.menu-foot{margin-top:2.5rem;font-size:.9rem;opacity:.8}
+
+/* Over ons */
+.about{padding:clamp(3.5rem,9vw,7rem) 0}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p{font-size:1.1rem;max-width:34rem}
+.about p + p{margin-top:1rem}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--green)}
+.facts li{padding:1.1rem 0;border-bottom:2px solid var(--green)}
+.facts strong{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:.02em}
+
+/* Bezoek */
+.visit{background:var(--paper) var(--grain);padding:clamp(3.5rem,9vw,6rem) 0;border-top:2px solid var(--green)}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.visit h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.25rem}
+.visit dd{margin:0;font-variant-numeric:tabular-nums}
+.todo{background:rgba(233,180,76,.45);padding:0 .3em;border-radius:3px}
+
+/* Footer */
+footer{background:var(--green-deep);color:var(--kraft-light);padding:0 0 2.5rem;text-align:center}
+.peek{width:7rem;height:auto;display:block;margin:0 auto;transform:translateY(-58%);margin-bottom:-3.2rem}
+.foot-mark{font-family:var(--display);font-size:1.8rem;letter-spacing:.06em}
+.foot-sub{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;margin-top:.4rem}
+.foot-small{font-size:.85rem;opacity:.7;margin-top:1.25rem}
+
+@media (max-width:820px){
+  .menu-grid,.about-grid{grid-template-columns:1fr}
+  .visit-grid{grid-template-columns:1fr}
+  .nav-links a.hide-s{display:none}
+}
+@media (max-width:420px){
+  .brand{font-size:.95rem;letter-spacing:.03em}
+  .nav-links{font-size:.85rem;gap:.6rem}
+  .lang{padding:.35rem .65rem}
+  .row{grid-template-columns:1fr 3.3rem 3.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .m-body,.m-wave,.m-eyes{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">SOUK &amp; SPICE</a>
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#menu" data-i18n="navMenu">Menu</a>
+      <a href="#over" class="hide-s" data-i18n="navAbout">Over ons</a>
+      <a href="#bezoek" data-i18n="navVisit">Bezoek ons</a>
+      <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="spice" style="width:14px;height:14px;background:var(--sumac);left:12%;top:22%"></span>
+    <span class="spice" style="width:9px;height:9px;background:var(--falafel);left:20%;top:12%"></span>
+    <span class="spice" style="width:11px;height:11px;background:var(--leaf);left:8%;top:40%"></span>
+    <span class="spice" style="width:12px;height:12px;background:var(--turmeric);right:14%;top:16%"></span>
+    <span class="spice" style="width:8px;height:8px;background:var(--sumac);right:22%;top:30%"></span>
+    <span class="spice" style="width:13px;height:13px;background:var(--leaf);right:9%;top:38%"></span>
+
+    <div class="wrap">
+      <!-- Mascotte: wandelende gevulde pita -->
+      <svg class="mascot" viewBox="0 0 240 260" role="img" aria-labelledby="mt">
+        <title id="mt" data-i18n="mascotAlt">De Souk &amp; Spice-mascotte: een zwaaiende pita gevuld met falafel</title>
+        <g fill="none" stroke="#1F3B2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M97 200 L92 238"/><path d="M143 200 L148 238"/>
+          <ellipse cx="84" cy="243" rx="15" ry="8" fill="#1F3B2B"/><ellipse cx="156" cy="243" rx="15" ry="8" fill="#1F3B2B"/>
+          <g class="m-body">
+            <g class="m-wave"><path d="M196 140 Q226 130 222 100"/><circle cx="222" cy="96" r="8" fill="#F3E7D2"/></g>
+            <path d="M44 140 Q18 150 22 174"/><circle cx="22" cy="178" r="8" fill="#F3E7D2"/>
+            <g stroke-width="5">
+              <circle cx="58" cy="102" r="15" fill="#6F9150"/><circle cx="100" cy="80" r="15" fill="#6F9150"/><circle cx="146" cy="78" r="15" fill="#6F9150"/><circle cx="186" cy="102" r="14" fill="#6F9150"/>
+              <circle cx="176" cy="92" r="15" fill="#A8383B"/>
+              <circle cx="80" cy="94" r="21" fill="#B5722E"/><circle cx="124" cy="86" r="23" fill="#B5722E"/><circle cx="160" cy="100" r="18" fill="#B5722E"/>
+            </g>
+            <g stroke="none" fill="#1F3B2B" opacity=".55"><circle cx="74" cy="86" r="2.2"/><circle cx="86" cy="92" r="2.2"/><circle cx="118" cy="76" r="2.2"/><circle cx="130" cy="84" r="2.2"/><circle cx="121" cy="92" r="2.2"/></g>
+            <path d="M40 110 Q120 92 200 110 A80 100 0 0 1 40 110 Z" fill="#F3E7D2"/>
+            <path d="M62 128 Q120 114 178 128" stroke-width="3" opacity=".35"/>
+            <g class="m-eyes" stroke="none" fill="#1F3B2B"><circle cx="98" cy="152" r="7"/><circle cx="142" cy="152" r="7"/></g>
+            <g stroke="none" fill="#F3E7D2"><circle cx="100" cy="150" r="2"/><circle cx="144" cy="150" r="2"/></g>
+            <path d="M102 172 Q120 190 138 172" stroke-width="5"/>
+            <g stroke="none" fill="#E9B44C" opacity=".75"><circle cx="82" cy="170" r="8"/><circle cx="158" cy="170" r="8"/></g>
+          </g>
+        </g>
+      </svg>
+
+      <h1 class="wordmark">SOUK &amp; SPICE</h1>
+      <p class="tagline">Med Street Food</p>
+      <p class="hero-lead" data-i18n="heroLead">Hummus, falafel en mezze, geserveerd in of met een huisgebakken pita. Helemaal vegetarisch.</p>
+      <a class="btn" href="#menu" data-i18n="heroBtn">Bekijk het menu</a>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <h2 data-i18n="menuTitle">Menu</h2>
+      <p class="menu-intro" data-i18n="menuIntro">Kies een gevulde pita of een bowl, of zet de tafel vol met mezze om te delen.</p>
+      <div class="menu-grid">
+        <div id="col-a"></div>
+        <div id="col-b"></div>
+      </div>
+      <p class="menu-foot" data-i18n="menuFoot">Prijzen in euro. Heb je een allergie? Vraag het ons, we denken graag mee.</p>
+    </div>
+  </section>
+
+  <section class="about" id="over">
+    <div class="wrap about-grid">
+      <div>
+        <h2 data-i18n="aboutTitle">Streetfood van de Middellandse Zee</h2>
+        <p style="margin-top:1.5rem" data-i18n="aboutP1">Bij Souk &amp; Spice eet je zoals op de markt: warm brood, romige hummus en groenten met veel kruiden. Alles op de kaart is vegetarisch.</p>
+        <p data-i18n="aboutP2">Onze pita bakken we zelf. Je eet hem gevuld uit de hand, of je scheurt hem aan tafel en dipt hem in alles wat er staat.</p>
+      </div>
+      <ul class="facts">
+        <li><strong data-i18n="f1t">100% vegetarisch</strong><span data-i18n="f1d">Van hummus tot arayes met linzen.</span></li>
+        <li><strong data-i18n="f2t">Huisgebakken pita</strong><span data-i18n="f2d">Bij elke pita en elke bowl.</span></li>
+        <li><strong data-i18n="f3t">Mezze om te delen</strong><span data-i18n="f3d">Klein of groot, koud of warm.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="bezoek">
+    <div class="wrap">
+      <h2 data-i18n="visitTitle">Bezoek ons</h2>
+      <div class="visit-grid">
+        <div>
+          <h3 data-i18n="vAddr">Adres</h3>
+          <p>Boschstraat 85<br>6211 AV Maastricht</p>
+        </div>
+        <div>
+          <h3 data-i18n="vHours">Openingstijden</h3>
+          <dl>
+            <dt data-i18n="d1">Di – zo</dt><dd>11:30 – 20:00</dd>
+            <dt data-i18n="d2">Maandag</dt><dd data-i18n="closed">Gesloten</dd>
+          </dl>
+        </div>
+        <div>
+          <h3 data-i18n="vContact">Telefoon</h3>
+          <p><a href="tel:+31638748474">06 38 74 84 74</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="peek" viewBox="30 55 180 120" aria-hidden="true">
+    <g fill="none" stroke="#E9D8BC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="5">
+        <circle cx="58" cy="102" r="15" fill="#6F9150"/><circle cx="100" cy="80" r="15" fill="#6F9150"/><circle cx="146" cy="78" r="15" fill="#6F9150"/><circle cx="186" cy="102" r="14" fill="#6F9150"/>
+        <circle cx="176" cy="92" r="15" fill="#A8383B"/>
+        <circle cx="80" cy="94" r="21" fill="#B5722E"/><circle cx="124" cy="86" r="23" fill="#B5722E"/><circle cx="160" cy="100" r="18" fill="#B5722E"/>
+      </g>
+      <path d="M40 110 Q120 92 200 110 A80 100 0 0 1 40 110 Z" fill="#F3E7D2"/>
+      <g stroke="none" fill="#1F3B2B"><circle cx="98" cy="150" r="7"/><circle cx="142" cy="150" r="7"/></g>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="foot-mark">SOUK &amp; SPICE</p>
+    <p class="foot-sub">Med Street Food</p>
+    <p class="foot-small">Boschstraat 85, 6211 AV Maastricht<br>© 2026 Souk &amp; Spice</p>
+  </div>
+</footer>
+
+<script>
+// ---------- Menukaart ----------
+// p: [pita/klein, bowl/groot] of één prijs
+const MENU = {
+  a: [{
+    title: {nl: "Pita / Bowl", en: "Pita / Bowl"},
+    note: {nl: "Geserveerd in of met een huisgebakken pita.", en: "Served in or with a house-baked artisan pita."},
+    cols: {nl: ["Pita", "Bowl"], en: ["Pita", "Bowl"]},
+    items: [
+      {n: "Hummus", nl: "hummus, tahin, warme kikkererwten", en: "hummus, tahini, warm chickpeas", p: [7.5, 12]},
+      {n: "Hummus Falafel", nl: "hummus, tahin, warme kikkererwten, falafel", en: "hummus, tahini, warm chickpeas, falafel", p: [9.5, 14.5]},
+      {n: "Hummus Shakshuka", nl: "hummus met warme shakshuka", en: "hummus topped with warm shakshuka", p: [9.9, 14.5]},
+      {n: "Hummus Mushroom", nl: "hummus met gebakken champignons", en: "hummus topped with sautéed mushrooms", p: [9.5, 14.5]},
+      {n: "Hummus Cauliflower", nl: "hummus met gefrituurde bloemkool en pittige citroen-knoflooksaus", en: "hummus topped with fried cauliflower, spicy lemon-garlic sauce", p: [9.9, 14.5]},
+      {n: "Sabich", nl: "hummus, tahin, gefrituurde aubergine, hardgekookt ei, amba", en: "hummus, tahini, fried eggplant, hard-boiled egg, amba", p: [9.9, 14.5]},
+      {n: "Msabaha", nl: "rustieke hummus van warme hele kikkererwten in tahinsaus, hardgekookt ei", en: "rustic hummus of warm whole chickpeas in a tahini sauce, hard-boiled egg", p: 15},
+      {n: "Labneh", nl: "huisgemaakte yoghurtkaas, za'atar, gefrituurde aubergine of geroosterde paprika", en: "homemade yogurt-based cheese, za'atar, fried eggplant or oven-roasted peppers", p: [9.9, 15]},
+      {n: "Lentil Arayes", nl: "geroosterde pita met linzenragù en amba-tahinsaus", en: "toasted pita with lentil ragù, served with amba-tahini sauce", p: 9.9},
+      {n: "Shakshuka & Co", nl: "gepocheerd ei in langzaam gegaarde pittige tomaten, met chopped salad en tahin", en: "poached egg in slow-cooked spicy tomatoes with a side of chopped salad and tahini", p: 18},
+      {n: "Mezze bowl", nl: "van alles een beetje: kies vijf bijgerechten", en: "a little taste of everything: choose five sides", p: 18}
+    ]
+  }],
+  b: [{
+    title: {nl: "Mezze", en: "Mezze"},
+    note: {nl: "Mezze draait om delen: kleine gerechten, koud of warm, met vrienden en familie.", en: "Mezze-style dining is all about sharing small dishes, cold or hot, with friends and family."},
+    cols: {nl: ["Klein", "Groot"], en: ["Small", "Large"]},
+    items: [
+      {nl: "Soep (seizoen)", en: "Soup (seasonal)", p: 6},
+      {nl: "Hummus", en: "Hummus", p: [7, 12]},
+      {nl: "Falafel (10 stuks)", en: "Falafel (10 pcs)", p: 8},
+      {nl: "Labneh", en: "Labneh", p: [7.5, 13]},
+      {nl: "Baba ganoush", en: "Baba ganoush", p: [7.5, 13]},
+      {nl: "Geroosterde paprika", en: "Oven-roasted peppers", p: [7.5, 13]},
+      {nl: "Gefrituurde bloemkool", en: "Fried cauliflower", p: [7.5, 13]},
+      {nl: "Gebakken champignons", en: "Sautéed mushrooms", p: [7.5, 13]},
+      {nl: "Tahin", en: "Tahini", p: 6},
+      {nl: "Matbucha", en: "Matbucha", dnl: "langzaam gegaarde tomaten, knoflook, chili", den: "slow-cooked tomatoes, garlic, chili", p: [7, 12]},
+      {nl: "Tabouleh", en: "Tabbouleh salad", p: [8, 14]},
+      {nl: "Chopped salad", en: "Chopped salad", p: [7, 12]},
+      {nl: "Wittebonensalade", en: "White bean salad", p: [7, 12]},
+      {nl: "Couscoussalade", en: "Couscous salad", p: [7, 12]},
+      {nl: "Rode biet met za'atar", en: "Beetroot with za'atar", p: [7, 12]},
+      {nl: "Huisgemaakt tafelzuur", en: "Homemade pickled vegetables", p: [6, 10]},
+      {nl: "Huisgebakken pita", en: "Artisan pita", p: 1.5},
+      {nl: "Zakje geroosterde pita-za'atarsticks", en: "A bag of toasted pita za'atar sticks", p: 2}
+    ]
+  }, {
+    title: {nl: "Samen delen", en: "Sharing"},
+    items: [
+      {nl: "Grote bowl hummus, 2 kleine mezze naar keuze en 3 pita's", en: "A large bowl of hummus, 2 small mezze of choice and 3 artisan pitas", p: 29},
+      {nl: "Grote bowl hummus, 3 kleine mezze naar keuze en 4 pita's", en: "A large bowl of hummus, 3 small mezze of choice and 4 artisan pitas", p: 34}
+    ]
+  }]
+};
+
+const T = {
+  en: {
+    navMenu: "Menu", navAbout: "About", navVisit: "Visit us",
+    mascotAlt: "The Souk & Spice mascot: a waving pita stuffed with falafel",
+    heroLead: "Hummus, falafel and mezze, served in or with a house-baked pita. All vegetarian.",
+    heroBtn: "See the menu",
+    menuTitle: "Menu",
+    menuIntro: "Pick a stuffed pita or a bowl, or fill the table with mezze to share.",
+    menuFoot: "Prices in euros. Have an allergy? Ask us, we're happy to help.",
+    aboutTitle: "Street food from the Mediterranean",
+    aboutP1: "At Souk & Spice you eat like you would at the market: warm bread, creamy hummus and vegetables with plenty of spice. Everything on the menu is vegetarian.",
+    aboutP2: "We bake our own pita. Eat it stuffed, straight from your hand, or tear it at the table and dip it in everything in reach.",
+    f1t: "100% vegetarian", f1d: "From hummus to lentil arayes.",
+    f2t: "House-baked pita", f2d: "With every pita and every bowl.",
+    f3t: "Mezze to share", f3d: "Small or large, cold or hot.",
+    visitTitle: "Visit us", vAddr: "Address", vHours: "Opening hours", vContact: "Phone",
+    d1: "Tue – Sun", d2: "Monday", closed: "Closed"
+  }
+};
+// Nederlandse teksten staan in de HTML; bewaar ze als bron
+T.nl = {};
+document.querySelectorAll("[data-i18n]").forEach(el => T.nl[el.dataset.i18n] = el.textContent);
+
+let lang = "nl";
+try { if (localStorage.getItem("ss-lang") === "en") lang = "en"; } catch (e) {}
+
+const euro = v => v.toLocaleString(lang === "nl" ? "nl-NL" : "en-GB", {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function renderCol(cats) {
+  return cats.map(c => {
+    let h = `<div class="cat"><h3>${esc(c.title[lang])}</h3>`;
+    if (c.note) h += `<p class="cat-note">${esc(c.note[lang])}</p>`;
+    h += `<ul class="rows">`;
+    if (c.cols) h += `<li class="row head" aria-hidden="true"><span></span><span>${c.cols[lang][0]}</span><span>${c.cols[lang][1]}</span></li>`;
+    c.items.forEach(i => {
+      const name = i.n || i[lang];
+      const desc = i.n ? i[lang] : (lang === "nl" ? i.dnl : i.den);
+      h += `<li class="row"><span class="name">${esc(name)}${desc ? `<span class="desc">${esc(desc)}</span>` : ""}</span>`;
+      h += Array.isArray(i.p)
+        ? `<span class="price">${euro(i.p[0])}</span><span class="price">${euro(i.p[1])}</span>`
+        : `<span class="price single">${euro(i.p)}</span>`;
+      h += `</li>`;
+    });
+    return h + `</ul></div>`;
+  }).join("");
+}
+
+function apply() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[lang][el.dataset.i18n]);
+  document.getElementById("col-a").innerHTML = renderCol(MENU.a);
+  document.getElementById("col-b").innerHTML = renderCol(MENU.b);
+  const b = document.getElementById("lang");
+  b.textContent = lang === "nl" ? "EN" : "NL";
+  b.setAttribute("aria-label", lang === "nl" ? "Switch to English" : "Schakel naar Nederlands");
+}
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "nl" ? "en" : "nl";
+  try { localStorage.setItem("ss-lang", lang); } catch (e) {}
+  apply();
+});
+apply();
+</script>
+</body>
+</html>
